@@ -5,13 +5,13 @@ This includes reading fields & properties, setting properties, invoking
 functions and subscribing to/usubscribing from events.
 
 ### ✳️ Reading Remote Fields/Properties
-To allow a smooth coding expereince RemoteNET is utilizing a special dynamic object which any `RemoteObject` can turn into.  
+To allow a smooth coding expereince, RemoteNET is utilizing a special dynamic object which any `RemoteObject` can turn into.  
 This object can be used to access field/properties just if they were field/properties of a local object:
 ```C#
 // Reading the 'Capacity' property of a newly created StringBuilder
 RemoteObject remoteStringBuilder = remoteApp.Activator.CreateInstance(typeof(StringBuilder));
 dynamic dynamicStringBuilder = remoteStringBuilder.Dynamify();
-Console.WriteLine("Remote StringBuilder's Capacity: " + dynamicStringBuilder.Capacity)
+Console.WriteLine("Remote StringBuilder's Capacity: " + dynamicStringBuilder.Capacity);
 ```
 
 A more interesting example would be retrieving the `ConnectionString`s of every `SqlConnection` instance:
@@ -76,4 +76,4 @@ dynFileSysWatcher.Changed -= callback;
 The limitations:  
 1. The parameters for the callback must be `dynamic`s
 2. The callback must define the exact number of parameters for that event
-3. Lambda expression are not allowed. The callback must be cast to an `Action<...>`.
+3. Lambda expression are not allowed. The callback must be casted to an `Action<...>`.
