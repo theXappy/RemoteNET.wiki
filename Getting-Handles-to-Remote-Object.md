@@ -1,6 +1,6 @@
 There are 2 kind of object you can get in the remote app:
-1. Existing objects - Which you'll have to search
-2. New object - Which you can create by calling remote constructors or functions that return them
+1. Existing objects - Which you'll have to search for.
+2. New objects - Which you can create by calling remote constructors or functions that return them.
 
 ### ✳️ Getting Existing Remote Objects
 RemoteNET allows you to find existing objects in the remote app.  
@@ -12,6 +12,11 @@ and then use `RemoteApp.GetRemoteObject()` to get handles of the returned candid
 IEnumerable<CandidateObject> candidates = remoteApp.QueryInstances("MyApp.PasswordContainer");
 RemoteObject passwordContainer = remoteApp.GetRemoteObject(candidates.Single());
 ```
+
+Note:  
+* **In .NET targets**, all objects are found in the heap. The stack only ever holds pointers to them (or primitives).  
+* **In MSVC targets** this is not the case. An objects might be allocated on the stack.  
+The `QueryInstances` function also searches all threads' stacks but the chances of "catching" those short-lived objects are much smaller.
 
 ### ✳️ Creating New Objects in the Remote App
 Sometimes the existing objects in the remote app are not enough to do what you want.  
