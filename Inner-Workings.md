@@ -27,6 +27,8 @@ Lucky for us, we can (and actually must) inject our code into the application's 
 My current solution is injecting an unmanaged dll (written in C++) into the target,  
 then either find the currently running .NET enviroment and inject an assembly to it (for .NET/.NET Framework targets) or spawn a new one (for native, MSVC compiled, targets) and inject to that instead.
 
+![Scuba_injection_flow](https://github.com/user-attachments/assets/17a652af-d77c-4fc5-885e-4935dd88da98)
+
 ## "Stealing" heap instances
 Basicly we're trying to solve "ClrMD told us there's an object of type X in address Y. How do we get it as an X reference in our hands?".
 This is also also done with a trick I found in KeeFarce's repo.  
@@ -51,4 +53,5 @@ For this cause the injected code hosts a HTTP server and the injector can commun
 
 \* In some cases, mostly UWP apps which live in a "sandbox" and have much less permissions, the injectee can't start listening on ports.  
 In that case our injected code can't do that as well.  
-This case is solved by launching a "proxy" process that both ends (injector + injected code) both connect to. Appearently making outbound TCP connections is less restricted in UWP apps.
+This case is solved by launching a "proxy" process that both ends (injector + injected code) both connect to. Appearently making outbound TCP connections is less restricted in UWP apps.  
+The "proxy" project is dubbed Lifeboat in this repo.
