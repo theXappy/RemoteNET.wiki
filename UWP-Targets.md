@@ -44,3 +44,13 @@ You can combine it with a filter, check if the name *contains* some substring li
 PS > Get-AppxPackage | Where-Object { $_.Name -like '*Your-Sub-String*'}
 ```
 Within the results you should see a line for `"PackageFamilyName"`. The value is the one you need to enter for `CheckNetIsolation.exe`.
+
+
+## Reverse Connections and "Lifeboat"
+Even after doing everything mentioned above, our UWP target still can't run a TCP listener (or a HTTP server).  
+Yet outgoing TCP connection are not allowed.
+RemoteNET is built so the injected Diver is accepting HTTP requests and sends back responses.  
+To overcome this limitation, we're employing a a "reverse TCP connection".  
+To keep the RemoteNET client code simple, it is not running the server in this case. We're using a secondary process called Lifeboat.  
+Lifeboat is esentially a 2-way TCP listener. It accepts connection requests from both the injected Diver (in the target app) and RemoteNET.
+
