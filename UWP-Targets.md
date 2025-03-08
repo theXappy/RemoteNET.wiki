@@ -6,8 +6,37 @@ You'd also need enough permissions to uninstall the app then re-install it after
 Plus, you'd need Administartor permissions to run `CheckNetIsolation.exe`.  
 
 ## Allow launching a console (DevelopementMode)
-This will allow the injected DLL to launch a console so you can see debug messages:  
-https://www.unknowncheats.me/forum/general-programming-and-reversing/461078-allocconsole-winapi-windows-uwp-apps.html
+This will allow the injected DLL to launch a console so you can see debug messages.  
+
+### **1. Copy the Game/App Files to a New Location**
+1. Navigate to `C:\Program Files\WindowsApps`.
+2. Locate your game/app folder.
+3. Copy the entire folder to a location of your choice (e.g., `C:\ModifiedGame\`).
+   
+   **If access is denied:**
+   - Right-click `WindowsApps` → **Properties** → **Security** → **Advanced**.
+   - Change the **owner** to your user account.
+   - Grant yourself **full control**.
+
+### **2. Remove the Signature File**
+1. Open the copied game/app folder.
+2. Locate and **delete** `AppxSignature.p7x`.
+
+### **3. Uninstall the Original App**
+1. Use the "Add or remove programs" settings page.
+
+### **4. Re-register the App in Development Mode**
+1. Open **PowerShell as Administrator**.
+2. Enter the following command:
+   ```powershell
+   Add-AppxPackage -Register -Path 
+   ```
+3. Drag and drop the `AppxManifest.xml` file from the copied folder into the PowerShell window.
+4. Press **Enter** to execute the command.
+
+   **Note:** Ensure Developer Mode is enabled in Windows settings to allow the installation of unsigned UWP apps.
+
+
 
 You might also want to throw the following networking capabilities in there for good luck:  
 (Add within the existin `<Capabilities>` tag)  
@@ -16,6 +45,9 @@ You might also want to throw the following networking capabilities in there for 
     <Capability Name="internetClientServer" />
     <Capability Name="privateNetworkClientServer" />
 ```
+
+Source:
+https://www.unknowncheats.me/forum/general-programming-and-reversing/461078-allocconsole-winapi-windows-uwp-apps.html
 
 ## Allow Loopback Connections
 Allow the app to connect (via a loopback adapter) to the Lifeboat proxy. Run in CMD (as admin):
