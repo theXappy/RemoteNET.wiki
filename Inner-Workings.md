@@ -2,15 +2,15 @@ RemoteNET's rich API is only possible because of neat tricks I learned about .NE
 This page tries to summarize some of the tricks so they can, hopefully, be studied and improved/copied into other projects.  
 
 # ClrMD: Searching objects in memory, accessing their fields.
-ClrMD (or Microsoft.Diagnostics.Runtime) is library by Microsoft. It's a really powerfull peice of software.  
+ClrMD (or Microsoft.Diagnostics.Runtime) is library by Microsoft. It's a really powerful piece of software.  
 It allows one process to dump another process's memory and then parse low-level .NET structures of the heap and the classes system.  
-Appearently, while discouraged, a process can also do this kind of inspection to itself. I was made aware of this library and its abilities because of KeeFarce.  
+Apparently, while discouraged, a process can also do this kind of inspection to itself. I was made aware of this library and its abilities because of KeeFarce.  
 They use it to search some critical objects in KeePass and then use them to dump the target's credentials.  
 
 AFAIK, ClrMD by itself does not attach itself to the target as a debugger.  
-Yet the kind of information it can fetch is usually accessed by debuggers. For example WinDBG.  
+Yet the kind of information it can fetch is usually accessed by debuggers. For example WinDbg.  
 
-# Invoking Intance Methods
+# Invoking Instance Methods
 While ClrMD is really powerful and showing you which objects exist(ed) in the process you're bound to work with a "snapshot" of the memory.  
 You can't, by default, interact with the objects ClrMD found in the heap.  
 To be able do that we need a few more tricks:
@@ -25,7 +25,8 @@ There are less resources but I found Microsoft's [Snoop](https://github.com/snoo
 Lucky for us, we can (and actually must) inject our code into the application's main AppDomain. So we're able to fetch all meta-classes required for reflection like types, method infos, field infos, etc.
 
 My current solution is injecting an unmanaged dll (written in C++) into the target,  
-then either find the currently running .NET enviroment and inject an assembly to it (for .NET/.NET Framework targets) or spawn a new one (for native, MSVC compiled, targets) and inject to that instead.
+then either find the currently running .NET environment and inject an assembly to it (for .NET/.NET Framework targets) or spawn a new one (for native, MSVC compiled, targets) and inject to that instead.
+The managed injected assembly is called ScubaDiver in this repo.
 
 ![Scuba_injection_flow](https://github.com/user-attachments/assets/17a652af-d77c-4fc5-885e-4935dd88da98)
 
