@@ -30,15 +30,15 @@ then either find the currently running .NET enviroment and inject an assembly to
 ![Scuba_injection_flow](https://github.com/user-attachments/assets/17a652af-d77c-4fc5-885e-4935dd88da98)
 
 ## "Stealing" heap instances
-Basicly we're trying to solve "ClrMD told us there's an object of type X in address Y. How do we get it as an X reference in our hands?".
+Basically we're trying to solve "ClrMD told us there's an object of type X in address Y. How do we get it as an X reference in our hands?".
 This is also also done with a trick I found in KeeFarce's repo.  
 I traced down this trick's origin to [a post by Alois Kraus](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/06ac44b0-30d8-44a1-86a4-1716dc431c62).  
-Basicly, we're screwing with the CLR. We compile dynamicly a function which doesn't usualy make much sense.  
+To put it simply, we're screwing with the CLR. We compile dynamically a function which doesn't usually make much sense.  
 We set the signature to receive 1 long and return 1 object and as the function's body we just load the first argument and return it.  
-Appearently this is enough for the CLR to do the "casting" of a memory address to an `object` reference.  
-I bet there are other (equivilently unsafe) methods to achieve this.  
+Apparently this is enough for the CLR to do the "casting" of a memory address to an `object` reference.  
+I bet there are other (equivalently unsafe) methods to achieve this.  
 
-## Using relfection to invoke method
+## Using reflection to invoke method
 So far this one is the most vanilla.
 Once we have an `object` in our hand, we're just a couple of `GetType()` and `GetMethod()` calls away from invoking virtually any function it has.  
 Same for reading fields (we were able to do them via ClrMD's snapshot but now we have the "live" object in hand so we can spot changes more quickly).  
@@ -53,5 +53,5 @@ For this cause the injected code hosts a HTTP server and the injector can commun
 
 \* In some cases, mostly UWP apps which live in a "sandbox" and have much less permissions, the injectee can't start listening on ports.  
 In that case our injected code can't do that as well.  
-This case is solved by launching a "proxy" process that both ends (injector + injected code) both connect to. Appearently making outbound TCP connections is less restricted in UWP apps.  
+This case is solved by launching a "proxy" process that both ends (injector + injected code) both connect to. Apparently making outbound TCP connections is less restricted in UWP apps.  
 The "proxy" project is dubbed Lifeboat in this repo.
