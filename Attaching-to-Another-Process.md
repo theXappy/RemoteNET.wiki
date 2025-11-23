@@ -11,7 +11,7 @@ RemoteApp remoteApp = RemoteAppFactory.Connect(target, RuntimeType.Unmanaged);
 ```
 
 `RemoteApp` is your root object for any remote interaction.  
-This object represents the "link" from your app and the attachee.  
+This object represents the "link" between your app and the attachee.  
 `RemoteApp` implements `IDisposable` and it should only be disposed once all remote  
 interactions are complete. Disposing breaks the link between the apps and, for 
 example, retrieved objects (which are not of a primitive type) will stop working once that happens.
